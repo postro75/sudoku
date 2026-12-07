@@ -32,7 +32,7 @@ const pl = {
   apply: 'Wpisz',
   close: 'Zamknij',
   help: 'Jak grać?',
-  helpRules: 'Wpisz cyfry 1–9 bez powtórek w każdym wierszu, każdej kolumnie i każdym bloku 3 × 3.'
+  helpRules: 'Wpisz cyfry 1–9 bez powtórek w każdym wierszu, każdej kolumnie i każdym bloku 3 × 3.',
   helpEntry: 'Dotknij pustego pola, a potem cyfry pod planszą. Cyfr startowych nie można zmienić.',
   helpPencil: 'Włącz Notatki, aby zapisywać możliwe cyfry. Wyłącz Notatki, aby wpisać cyfrę na planszę.',
   helpTools: 'Gumka czyści wybrane pole, Cofnij cofa ostatni ruch, a Podpowiedź wskazuje kolejny krok lub błąd.',
@@ -76,7 +76,7 @@ const en: Dict = {
   apply: 'Fill in',
   close: 'Close',
   help: 'How to play',
-  helpRules: 'Fill the grid with digits 1–9, without repeats in any row, column, or 3 × 3 box.'
+  helpRules: 'Fill the grid with digits 1–9, without repeats in any row, column, or 3 × 3 box.',
   helpEntry: 'Tap an empty cell, then a digit below the board. Given digits cannot be changed.',
   helpPencil: 'Turn on Notes to jot down possible digits. Turn Notes off to enter a digit on the board.',
   helpTools: 'Erase clears a cell, Undo reverses a move, and Hint shows a next step or a mistake.',
