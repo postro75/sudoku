@@ -4,6 +4,7 @@ import { warmUpEngine } from './engine/client';
 import { useGame } from './store/gameStore';
 import { GameScreen } from './ui/GameScreen';
 import { HomeScreen } from './ui/HomeScreen';
+import { getOpenHelp } from './ui/openHelp';
 
 export default function App() {
   const ready = useGame((s) => s.ready);
@@ -19,6 +20,11 @@ export default function App() {
     const sub = CapApp.addListener('pause', () => useGame.getState().pause()).catch(() => null);
     // Przycisk „wstecz” na Androidzie: z gry do menu.
     const back = CapApp.addListener('backButton', () => {
+      const help = getOpenHelp();
+      if (help) {
+        help.close();
+        return;
+      }
       const s = useGame.getState();
       if (s.screen === 'game') s.goHome();
       else void CapApp.exitApp();

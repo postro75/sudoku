@@ -5,6 +5,8 @@ import { useGame } from '../store/gameStore';
 import { Board } from './Board';
 import { Keypad, Toolbar } from './Controls';
 import { formatTime } from './format';
+import { HelpButton } from './HelpButton';
+import { getOpenHelp } from './openHelp';
 import { useT } from './useT';
 
 function useTimer() {
@@ -13,7 +15,7 @@ function useTimer() {
     let last = performance.now();
     const id = setInterval(() => {
       const now = performance.now();
-      tick(now - last);
+      if (!getOpenHelp()) tick(now - last);
       last = now;
     }, 250);
     return () => clearInterval(id);
@@ -24,7 +26,7 @@ function useKeyboard() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const s = useGame.getState();
-      if (s.screen !== 'game' || s.paused) return;
+      if (s.screen !== 'game' || s.paused || getOpenHelp()) return;
       if (/^[1-9]$/.test(e.key)) s.input(Number(e.key));
       else if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') s.erase();
       else if (e.key === 'ArrowUp') s.moveSelection(-1, 0);
@@ -126,15 +128,18 @@ export function GameScreen() {
             {formatTime(game?.elapsedMs ?? 0)}
           </span>
         </div>
-        <button
-          type="button"
-          className="icon"
-          onClick={paused ? resume : pause}
-          aria-label={paused ? t.resume : t.pause}
-          disabled={!game || game.completed}
-        >
-          {paused ? <Play aria-hidden /> : <Pause aria-hidden />}
-        </button>
+        <div className="topbar-actions">
+          <HelpButton icon />
+          <button
+            type="button"
+            className="icon"
+            onClick={paused ? resume : pause}
+            aria-label={paused ? t.resume : t.pause}
+            disabled={!game || game.completed}
+          >
+            {paused ? <Play aria-hidden /> : <Pause aria-hidden />}
+          </button>
+        </div>
       </header>
 
       {loading || !game ? (

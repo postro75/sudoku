@@ -2,6 +2,7 @@ import { Play } from 'lucide-react';
 import { LEVELS } from '../core/types';
 import { useGame } from '../store/gameStore';
 import { formatTime } from './format';
+import { HelpButton } from './HelpButton';
 import { useT } from './useT';
 
 export function HomeScreen() {
@@ -36,6 +37,7 @@ export function HomeScreen() {
           </button>
         ))}
       </div>
+      <HelpButton />
       <button
         type="button"
         className="lang"

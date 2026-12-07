@@ -79,3 +79,33 @@ test('nowa gra z banku startuje szybko na każdym poziomie', async ({ page }) =>
     await page.getByRole('button', { name: /Wróć|Back/ }).click();
   }
 });
+
+test('instrukcja działa w obu językach i nie zmienia rozpoczętej planszy', async ({ page }) => {
+  await page.goto('/');
+  const help = page.getByRole('button', { name: /Jak grać|How to play/ });
+  await help.click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toContainText('3 × 3');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+
+  await page.getByRole('button', { name: 'Język / Language' }).click();
+  await help.click();
+  await expect(dialog).toHaveAccessibleName(/Jak grać|How to play/);
+  const isPolish = (await page.locator('html').getAttribute('lang')) === 'pl';
+  await expect(dialog).toHaveAccessibleName(isPolish ? 'Jak grać?' : 'How to play');
+  await dialog.getByRole('button', { name: /Zamknij|Close/ }).click();
+
+  await page.locator('[data-level="easy"]').click();
+  await expect(page.locator('.board .cell')).toHaveCount(81);
+  const g = await savedGame(page);
+  const first = g.givens.findIndex((digit) => digit === 0);
+  await cell(page, first).click();
+  await help.click();
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press(String(g.solution[first]));
+  await dialog.getByRole('button', { name: /Zamknij|Close/ }).click();
+  await expect(cell(page, first)).toHaveText('');
+  await key(page, g.solution[first]).click();
+  await expect(cell(page, first)).toHaveText(String(g.solution[first]));
+});
