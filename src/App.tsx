@@ -3,8 +3,8 @@ import { useEffect } from 'react';
 import { warmUpEngine } from './engine/client';
 import { useGame } from './store/gameStore';
 import { GameScreen } from './ui/GameScreen';
-import { getOpenHelp } from './ui/HelpButton';
 import { HomeScreen } from './ui/HomeScreen';
+import { getOpenHelp } from './ui/openHelp';
 
 export default function App() {
   const ready = useGame((s) => s.ready);

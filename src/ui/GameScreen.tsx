@@ -5,7 +5,8 @@ import { useGame } from '../store/gameStore';
 import { Board } from './Board';
 import { Keypad, Toolbar } from './Controls';
 import { formatTime } from './format';
-import { getOpenHelp, HelpButton } from './HelpButton';
+import { HelpButton } from './HelpButton';
+import { getOpenHelp } from './openHelp';
 import { useT } from './useT';
 
 function useTimer() {

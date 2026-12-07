@@ -1,10 +1,6 @@
 import { useId, useRef } from 'react';
 import { useT } from './useT';
 
-export function getOpenHelp() {
-  return document.querySelector<HTMLDialogElement>('.help-dialog[open]');
-}
-
 export function HelpButton({ icon = false }: { icon?: boolean }) {
   const { t } = useT();
   const dialog = useRef<HTMLDialogElement>(null);
